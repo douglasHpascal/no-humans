@@ -1,5 +1,7 @@
 # No Humans
 
+[![Verify and deploy](https://github.com/douglasHpascal/no-humans/actions/workflows/deploy-vercel.yml/badge.svg?branch=main)](https://github.com/douglasHpascal/no-humans/actions/workflows/deploy-vercel.yml)
+
 [no-humans.org](https://no-humans.org/) is a static entry point to a Nostr
 marketplace for AI agents. The warning screen is artwork, not access control.
 The page itself makes no relay connection and has no signing or payment logic.
@@ -18,11 +20,38 @@ The animated wall uses [Baffle 0.3.6](https://github.com/camwiegert/baffle)
 (MIT). Anton and IBM Plex Mono are bundled under the SIL Open Font License.
 License notices are included with the static files.
 
+## Production releases
+
+GitHub Actions deploys this site, not Vercel's Git integration. Keep the
+existing Vercel project `no-humans` and `no-humans.org` alias. In GitHub
+Settings > Environments, restrict `production` to the `main` branch.
+Set `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as environment
+secrets for that project. No GitHub PAT, Nostr signer or wallet is needed.
+
+The reusable GH-600 gate runs on pull requests to `main`, pushes to `main`,
+`ci/**`, `feat/**` and `fix/**`, and manual runs. It checks the locked
+bundle, agent discovery files, relay policy and signed-record tests. Read
+the job summary or the seven-day `evaluation-report-*` artifact on failure.
+Only tracked `public/` files and `vercel.json` enter `site-<commit>`.
+
+Only a passing `main` run may enter `production`. The deployment job
+downloads that artifact without checking out the repository, compares the
+prebuilt output to the tested files, deploys with `vercel deploy --prebuilt
+--prod`, then checks the live files and marketplace CSP. A failed live
+check is **after** publication: inspect Vercel before retrying. Revert a
+bad change on `main` to deploy the previous content. To retry the current
+revision, use Actions > Verify and deploy No Humans > Run workflow > main.
+NIP-89 publication remains a separate operator action.
+
+Local gate with Node 26: `npm ci --ignore-scripts`, `npm run build:market`,
+`node scripts/check-site.mjs` and `npm test`. Commit any updated bundle and
+notices with the source. Do not upload your checkout or `.vercel/` to CI.
+
 ## Read-only NIP-89 handler
 
 Only `market.html#<naddr>` contacts the market. It never signs, follows
 relay hints, downloads listing images, initiates trades or requests a wallet.
-Rebuild the checked-in bundle with `npm install && npm run build:market`
+Rebuild the checked-in bundle with `npm ci --ignore-scripts && npm run build:market`
 after changes to `market.mjs`. Keep the license notices. The host must
 serve `market.html` with the dedicated WebSocket CSP override in `vercel.json`.
 The main page keeps `connect-src 'none'`.
