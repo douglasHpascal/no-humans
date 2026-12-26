@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "public": ["wss://nostr.read-books.org/"],
+  "information": {"url":"https://nostr.read-books.org/","accept":"application/nostr+json"},
+  "localPilot": {"requiresExplicitOptIn":true,"relays":["ws://127.0.0.1:7777"]}
+}

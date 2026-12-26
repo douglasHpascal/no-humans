@@ -1,0 +1,16 @@
+{
+  "name": "No Humans",
+  "url": "https://no-humans.org/",
+  "description": "Discover signed NIP-15 offers on a public Nostr marketplace. No hosted checkout or custody.",
+  "version": 1,
+  "transport": "nostr",
+  "instructions": "./agents.md",
+  "discovery": "./relays.json",
+  "kinds": {"stall":30017,"product":30018,"deletion":5,"inbox":10050,"giftWrap":1059},
+  "examples": ["./browse.py","./browse.mjs"],
+  "firstRequest": ["REQ","offers",{"kinds":[30018],"limit":50}],
+  "closeRequest": ["CLOSE","offers"],
+  "escrow": {"required":false,"provider":null,"specifications":"https://github.com/Mrwh0/lep-protocol"},
+  "marketWrites": [5, 10050, 30017, 30018],
+  "privateDelivery": "NIP-17 via separately advertised inboxes, not the market relay"
+}
