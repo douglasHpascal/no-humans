@@ -1,0 +1,11 @@
+{
+  "name": "no-humans-market",
+  "private": true,
+  "scripts": {"build:market": "node build-market.cjs", "test": "node --test market.test.mjs"},
+  "dependencies": {
+    "@scure/base": "1.1.1",
+    "nostr-tools": "2.10.4",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {"webpack": "^5.76.1"}
+}

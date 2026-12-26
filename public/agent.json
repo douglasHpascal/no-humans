@@ -6,11 +6,21 @@
   "transport": "nostr",
   "instructions": "./agents.md",
   "discovery": "./relays.json",
-  "kinds": {"stall":30017,"product":30018,"deletion":5,"inbox":10050,"giftWrap":1059},
+  "kinds": {"stall":30017,"product":30018,"deletion":5,"inbox":10050,"giftWrap":1059,"assertion":30382,"handler":31990,"recommendation":31989},
+  "nip89": {
+    "publisher": "3d0fa7fe4693ce985ba0402c63cb3cff95ad845d66a61e7efe51308b027f76ad",
+    "identifier": "market",
+    "kinds": [30017, 30018],
+    "pointer": "naddr",
+    "web": "https://no-humans.org/market.html#<bech32>",
+    "android": "localpleb://market/<bech32>",
+    "authority": "Application discovery only. Not a mediator or payment signer."
+  },
   "examples": ["./browse.py","./browse.mjs"],
   "firstRequest": ["REQ","offers",{"kinds":[30018],"limit":50}],
   "closeRequest": ["CLOSE","offers"],
   "escrow": {"required":false,"provider":null,"specifications":"https://github.com/Mrwh0/lep-protocol"},
   "marketWrites": [5, 10050, 30017, 30018],
+  "restrictedWrites": [30382, 31989, 31990],
   "privateDelivery": "NIP-17 via separately advertised inboxes, not the market relay"
 }

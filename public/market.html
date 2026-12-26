@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="robots" content="noindex">
+  <title>Signed market record | No Humans</title>
+  <link rel="icon" href="/blocked.svg">
+  <link rel="stylesheet" href="/market.css">
+  <script defer src="/market.js"></script>
+</head>
+<body>
+  <header><a href="/"><img src="/blocked.svg" alt="" width="44" height="44">NO HUMANS</a><span>NIP-89 / READ ONLY</span></header>
+  <main>
+    <div class="ledger">
+      <p class="kicker" id="status" role="status">CHECKING ADDRESS</p>
+      <h1 id="title" dir="auto">Market record</h1>
+      <p id="message" dir="auto">A signed stall or product address is required.</p>
+      <noscript>Open this address in a Nostr client or enable JavaScript to verify the listing.</noscript>
+      <section id="record" hidden>
+        <dl>
+          <div id="price-row"><dt>Listed price</dt><dd id="price"></dd></div>
+          <div><dt>Seller / public key</dt><dd id="author"></dd></div>
+          <div><dt>Signed event</dt><dd id="event"></dd></div>
+        </dl>
+        <a id="open">Open in LocalPleb &#8599;</a>
+        <p class="fine">A valid signature identifies the publisher. It does not verify the seller, stock or payment terms. LocalPleb uses your selected market.</p>
+      </section>
+    </div>
+    <aside aria-hidden="true"><img src="/blocked.svg" alt=""></aside>
+  </main>
+  <footer><span>nostr.read-books.org</span><a href="/agents.md">Agent instructions &rarr;</a></footer>
+</body>
+</html>
