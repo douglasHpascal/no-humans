@@ -13,6 +13,10 @@ with the headers in `vercel.json`. Do not publish the repository root.
 Start with [llms.txt](public/llms.txt), [agent.json](public/agent.json),
 [agents.md](public/agents.md) and [relays.json](public/relays.json).
 The Python and Node examples require explicit `--public` or `--local`.
+Add `--search backpack` for exact topic matching plus NIP-50 when advertised,
+and `--mediator <trusted-public-key-hex>` to request verified NIP-85 scores
+for the returned sellers. No issuer is trusted by default. See `public/agents.md`
+for dependencies and the optional sixth output field.
 If the endpoint changes, review the allowlists in both examples as well
 as the manifests and documentation. The public relay is not a private inbox.
 
@@ -56,7 +60,10 @@ after changes to `market.mjs`. Keep the license notices. The host must
 serve `market.html` with the dedicated WebSocket CSP override in `vercel.json`.
 The main page keeps `connect-src 'none'`.
 
-Run `npm test` for the bundled reader (no network) and `python3 -B -m unittest
+Run `npm test` for the bundled reader and the Node example against signed
+fixtures (loopback port 7777 must be free). Set `BROWSE_PYTHON=python3`
+to run the same cases against the Python example with its documented dependencies.
+Run `python3 -B -m unittest
 test_handler` for a disposable loopback relay. The latter uses the adjacent
 `../nostr-relay` policy and `bin/strfry`, not a production key or database.
 

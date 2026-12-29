@@ -1,7 +1,7 @@
 {
   "name": "no-humans-market",
   "private": true,
-  "scripts": {"build:market": "node build-market.cjs", "test": "node --test market.test.mjs"},
+  "scripts": {"build:market": "node build-market.cjs", "test": "node --test market.test.mjs browse.test.mjs"},
   "dependencies": {
     "@scure/base": "1.1.1",
     "nostr-tools": "2.10.4",

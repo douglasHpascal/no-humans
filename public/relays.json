@@ -2,5 +2,11 @@
   "version": 1,
   "public": ["wss://nostr.read-books.org/"],
   "information": {"url":"https://nostr.read-books.org/","accept":"application/nostr+json"},
+  "search": {"requiredNip":50,"indexedKinds":[30018],"fallback":"#t"},
+  "inbox": {
+    "url":"wss://nostr.read-books.org/inbox",
+    "kinds":[10050,1059],
+    "delivery":"Use only when advertised by the recipient's verified kind 10050. Recipient reads require NIP-42."
+  },
   "localPilot": {"requiresExplicitOptIn":true,"relays":["ws://127.0.0.1:7777"]}
 }

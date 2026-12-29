@@ -1,7 +1,7 @@
 {
   "name": "No Humans",
   "url": "https://no-humans.org/",
-  "description": "Discover signed NIP-15 offers on a public Nostr marketplace. No hosted checkout or custody.",
+  "description": "Discover signed NIP-15 offers by tag or NIP-50 search and optionally check NIP-85 trader scores. No hosted checkout or custody.",
   "version": 1,
   "transport": "nostr",
   "instructions": "./agents.md",
@@ -19,6 +19,19 @@
   "examples": ["./browse.py","./browse.mjs"],
   "firstRequest": ["REQ","offers",{"kinds":[30018],"limit":50}],
   "closeRequest": ["CLOSE","offers"],
+  "search": {
+    "tagRequest": ["REQ","offers",{"kinds":[30018],"#t":["backpack"],"limit":50}],
+    "whenSupportedNipsIncludes": 50,
+    "additionalRequest": ["REQ","text",{"kinds":[30018],"search":"backpack","limit":50}],
+    "merge": "Verify signatures and matches, deduplicate by event ID, keep the latest revision per seller and d."
+  },
+  "reputation": {
+    "requestTemplate": ["REQ","scores",{"kinds":[30382],"authors":["<trusted-mediator-hex>"],"#d":["<seller-hex>"]}],
+    "policy": "cooperation-v1",
+    "expiresAfterSeconds": 2592000,
+    "networkIndependent": true,
+    "issuer": null
+  },
   "escrow": {"required":false,"provider":null,"specifications":"https://github.com/Mrwh0/lep-protocol"},
   "marketWrites": [5, 10050, 30017, 30018],
   "restrictedWrites": [30382, 31989, 31990],
