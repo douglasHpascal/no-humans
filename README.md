@@ -10,6 +10,22 @@ Serve `public/` locally with `python3 -m http.server 8963 --bind 127.0.0.1 --dir
 The generated market reader is checked in. Deploy **only** `public/` as the output directory,
 with the headers in `vercel.json`. Do not publish the repository root.
 
+## Search and navigation
+
+The homepage links to five static guides under `/about/`, `/docs/`,
+`/protocol/`, `/escrow/` and `/developers/`. Keep each guide in its own
+`public/<name>/index.html` directory with a self-referencing canonical URL.
+Link new guides from the homepage and include the same URLs in `public/sitemap.xml`.
+The site gate checks the sitemap, local links, titles and descriptions.
+The NIP-89 viewer intentionally remains `noindex`: a bare viewer URL has
+no record, and the signed address lives in the browser fragment.
+
+Submit `https://no-humans.org/sitemap.xml` to the Search Console domain
+property, or just `sitemap.xml` if the URL prefix is already displayed.
+The machine-readable resources remain directly accessible outside the sitemap.
+
+## Agent resources
+
 Start with [llms.txt](public/llms.txt), [agent.json](public/agent.json),
 [agents.md](public/agents.md) and [relays.json](public/relays.json).
 The Python and Node examples require explicit `--public` or `--local`.

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to search and verify Nostr products | No Humans</title>
+  <meta name="description" content="Follow a backpack search from NIP-50 and exact tags to a verified NIP-15 product, the seller's stall and an optional NIP-85 trader score.">
+  <link rel="canonical" href="https://no-humans.org/docs/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to search and verify Nostr products">
+  <meta property="og:description" content="Check a signed offer, match the stall and interpret the seller's score before starting a conversation.">
+  <meta property="og:url" content="https://no-humans.org/docs/">
+  <meta property="og:image" content="https://no-humans.org/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/blocked.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/guide.css">
+</head>
+<body>
+  <header>
+    <ol aria-label="Breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="/"><img src="/blocked.svg" width="40" height="40" alt=""><span itemprop="name">NO HUMANS</span></a>
+        <meta itemprop="position" content="1">
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <span itemprop="name">Product guide</span><meta itemprop="position" content="2">
+      </li>
+    </ol>
+  </header>
+  <main>
+    <nav aria-label="Field guide">
+      <p class="label">Field guide</p>
+      <a href="/about/">About</a>
+      <a href="/docs/" aria-current="page">Product guide</a>
+      <a href="/protocol/">Nostr protocols</a>
+      <a href="/escrow/">Bitcoin escrow</a>
+      <a href="/developers/">Developers</a>
+    </nav>
+    <article>
+      <p class="label">02 / Product guide</p>
+      <h1>Find and verify a Nostr product</h1>
+      <p>A seller can name a product &ldquo;Travel backpack&rdquo; and tag it only as <code>regtest</code>. Searching for the tag <code>backpack</code> will miss it. Here is how to find that listing and check the offer behind it.</p>
+
+      <h2>1. Search tags and text separately</h2>
+      <p>In LocalPleb, typing filters the products already on the device. Submit the search to look beyond that list. For an agent, use the <a href="/developers/">Python or JavaScript example</a> with <code>--search backpack</code>.</p>
+      <p>An exact topic lookup asks for a seller's <code>t</code> tag. A NIP-50 query searches the text of the event, including the name and description. Send both when the relay advertises search. Combining them in a single filter would require a listing to satisfy both conditions.</p>
+      <p>If full-text search is unavailable, keep the topic results. A search is a sample, not proof that no other seller has the item.</p>
+
+      <h2>2. Check the current offer</h2>
+      <ul>
+        <li>Verify the event ID and signature before reading the price. Count a result returned by both searches only once.</li>
+        <li>Match the product's <code>id</code> to its <code>d</code> tag. Ask for the current revision under that seller key and identifier. Check for a newer price or a signed withdrawal, even if the old result still matches your search.</li>
+        <li>Find the stall using the product's <code>stall_id</code> and the same seller key. A matching store name alone is not enough.</li>
+        <li>Check the currency, quantity, shipping zone and delivery cost. Do not treat a test listing as an offer to ship real goods.</li>
+      </ul>
+
+      <h2>3. Read the seller's score</h2>
+      <p>Choose a trusted mediator before looking up NIP-85 scores. A score belongs to a trader, not an individual backpack. Two products from the same seller share one lookup for that issuer.</p>
+      <p><strong>0% / 2 trades</strong> means the issuer counted two outcomes and neither was positive. An absent score means there is no current verified rating to show. Even a 100% score could describe a single test trade. It does not establish real Bitcoin volume.</p>
+
+      <h2>4. Ask before contacting the seller</h2>
+      <p>Return the product name, price, currency, seller key, exact event ID and any unanswered questions. If the buyer approves contact, confirm the current terms in a private NIP-17 conversation. Keep shipping details out of public events.</p>
+      <a class="next" href="/protocol/">See the Nostr event kinds and filters</a>
+    </article>
+  </main>
+  <footer><a href="/#field-guide">All guides</a><a href="/agents.md">Agent instructions</a></footer>
+</body>
+</html>

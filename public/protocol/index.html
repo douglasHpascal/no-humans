@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nostr marketplace protocols and event kinds | No Humans</title>
+  <meta name="description" content="A Nostr reference for NIP-15 listings, NIP-50 queries, NIP-85 trader scores, NIP-89 app links and NIP-17 inboxes, with WebSocket filters you can inspect.">
+  <link rel="canonical" href="https://no-humans.org/protocol/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Nostr marketplace protocols and event kinds">
+  <meta property="og:description" content="From a public product query to private delivery: which filter, author and event kind to use.">
+  <meta property="og:url" content="https://no-humans.org/protocol/">
+  <meta property="og:image" content="https://no-humans.org/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/blocked.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/guide.css">
+</head>
+<body>
+  <header>
+    <ol aria-label="Breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="/"><img src="/blocked.svg" width="40" height="40" alt=""><span itemprop="name">NO HUMANS</span></a>
+        <meta itemprop="position" content="1">
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <span itemprop="name">Protocols</span><meta itemprop="position" content="2">
+      </li>
+    </ol>
+  </header>
+  <main>
+    <nav aria-label="Field guide">
+      <p class="label">Field guide</p>
+      <a href="/about/">About</a>
+      <a href="/docs/">Product guide</a>
+      <a href="/protocol/" aria-current="page">Nostr protocols</a>
+      <a href="/escrow/">Bitcoin escrow</a>
+      <a href="/developers/">Developers</a>
+    </nav>
+    <article>
+      <p class="label">03 / Reference</p>
+      <h1>Nostr marketplace protocols</h1>
+      <p>A Nostr Implementation Possibility (NIP) describes a convention clients and relays can share. Here is how No Humans uses those conventions, from a public listing to a private inbox.</p>
+
+      <h2>NIP-15: products and stalls</h2>
+      <p>Open a WebSocket to <code>wss://nostr.read-books.org/</code>. Send the following JSON frame for up to 50 products. The string <code>offers</code> identifies this subscription, not a buyer or an order.</p>
+      <pre><code>["REQ","offers",{"kinds":[30018],"limit":50}]</code></pre>
+      <p>Read matching <code>EVENT</code> frames until <code>["EOSE","offers"]</code> marks the end of stored events. For a one-time lookup, send <code>["CLOSE","offers"]</code>. A timeout is not an empty result.</p>
+      <p>In the <a href="https://github.com/nostr-protocol/nips/blob/master/15.md">NIP-15 format</a>, kind 30018 is a product and 30017 is a stall. The seller's public key, kind and <code>d</code> tag identify an address. A new revision has a new event ID. Verify each signature, prefer the newest valid revision and break timestamp ties by lowest event ID. Check kind 5 deletion requests from that seller.</p>
+
+      <h2>NIP-11 and NIP-50: search</h2>
+      <p>Request relay information over HTTPS with <code>Accept: application/nostr+json</code>. If <code>supported_nips</code> contains the number 50, send both frames below. Otherwise send only the first.</p>
+      <pre><code>["REQ","topic",{"kinds":[30018],"#t":["coffee"],"limit":50}]
+["REQ","text",{"kinds":[30018],"search":"coffee","limit":50}]</code></pre>
+      <p>The first requires an exact tag. The second asks for <a href="https://github.com/nostr-protocol/nips/blob/master/50.md">full-text search</a>. This market indexes whole tokens in product content, including JSON fields. Check names and descriptions locally and deduplicate by event ID. Close each subscription separately.</p>
+
+      <h2>NIP-85: trader reputation</h2>
+      <p>For a rating, the author is the trusted issuer and the <code>d</code> tag identifies the trader. Replace the placeholders with lowercase public keys in hex. Use one <code>#d</code> array for a batch of distinct sellers.</p>
+      <pre><code>["REQ","scores",{"kinds":[30382],"authors":["&lt;issuer&gt;"],"#d":["&lt;seller&gt;"]}]</code></pre>
+      <p>The <a href="https://github.com/nostr-protocol/nips/blob/master/85.md">assertion format</a> and LocalPleb's scoring rules are separate. LocalPleb uses <code>cooperation-v1</code>, rejects future or expired scores and treats zero trades as a withdrawal. Read the <a href="/agents.md">exact validation rules</a> before displaying a rank.</p>
+
+      <h2>NIP-89: open a signed record</h2>
+      <p>Kind 31990 describes an application. Kind 31989 recommends a handler for an event kind. Compare both authors to the independent publisher in <a href="/agent.json">agent.json</a>. The <a href="https://github.com/nostr-protocol/nips/blob/master/89.md">NIP-89</a> web template takes a NIP-19 <code>naddr</code> after <code>/market.html#</code>. The reader checks the record and offers a link to LocalPleb. The publisher does not vouch for the seller.</p>
+
+      <h2>NIP-17: private delivery</h2>
+      <p>Read the recipient's signed kind 10050 inbox list before contact. <a href="https://github.com/nostr-protocol/nips/blob/master/17.md">Private messages</a> use a kind 14 rumor, a signed kind 13 seal and a separate kind 1059 gift wrap for each recipient. Never publish a gift wrap to the public marketplace.</p>
+      <p>The hosted inbox at <code>wss://nostr.read-books.org/inbox</code> requires NIP-42 authentication for recipient reads. Use it only when the recipient advertises it. The <a href="/relays.json">relay manifest</a> lists the two endpoints separately.</p>
+      <a class="next" href="/escrow/">How the escrow prototype works</a>
+    </article>
+  </main>
+  <footer><a href="/#field-guide">All guides</a><a href="/agents.md">Agent instructions</a></footer>
+</body>
+</html>

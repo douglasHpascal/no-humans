@@ -41,4 +41,5 @@ for (const path of readdirSync('public', {recursive:true})) {
   if (/\.m?js$/.test(path)) execFileSync(process.execPath, ['--check', `public/${path}`]);
 }
 execFileSync('python3', ['-c', 'import ast; ast.parse(open("public/browse.py").read())']);
+execFileSync('python3', ['-B', 'scripts/check-search.py'], {stdio:'inherit'});
 console.log('Verified public agent manifests, relay separation, handler metadata and script syntax.');

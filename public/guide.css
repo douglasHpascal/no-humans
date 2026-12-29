@@ -1,0 +1,112 @@
+@font-face{font-family:Anton;src:url(/fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;src:url(/fonts/plex.woff2) format("woff2");font-weight:500;font-display:swap}
+:root {
+  --red:#ff493e;
+  --paper:#f3f0e8;
+  --muted:#c1bdb5;
+  --ink:#0c0b0b;
+  --line:#423d39;
+  color-scheme:dark;
+  font:500 16px/1.7 Plex,monospace;
+  color:var(--paper);
+  background:radial-gradient(ellipse 74% 500px at 75% 0,#321312,transparent),var(--ink);
+}
+* {box-sizing:border-box}
+body {max-width:1260px;margin:auto;padding:0 clamp(18px,5vw,76px)}
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:url(/grain.png);
+  opacity:.035;
+}
+a {color:var(--paper);text-underline-offset:.25em;text-decoration-color:var(--red)}
+a:hover {color:var(--red)}
+a:focus-visible {outline:2px solid var(--red);outline-offset:4px}
+header,footer,header ol,header a {display:flex;align-items:center}
+header,footer {justify-content:space-between;border-bottom:1px solid var(--line);padding:24px 0}
+header ol {list-style:none;padding:0;margin:0;gap:16px;font-size:13px}
+header a {gap:12px;font:24px Anton,sans-serif;white-space:nowrap}
+header a,nav a {text-decoration:none}
+header li+li {color:var(--muted)}
+header li+li::before {content:"/";margin-right:16px;color:var(--red)}
+header::after {
+  content:"";
+  width:108px;
+  height:22px;
+  background:repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 4px,var(--muted) 4px 7px,transparent 7px 9px,var(--muted) 9px 11px,transparent 11px 15px);
+}
+main {
+  display:grid;
+  grid-template-columns:clamp(200px,22vw,270px) minmax(0,1fr);
+  gap:clamp(40px,7vw,110px);
+  padding:clamp(40px,6vw,90px) 0;
+  align-items:start;
+}
+main nav {position:sticky;top:36px;counter-reset:guide}
+main nav a {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:15px 10px;
+  border-top:1px solid var(--line);
+  font-size:14px;
+}
+main nav a:last-child {border-bottom:1px solid var(--line)}
+main nav a::before {
+  counter-increment:guide;
+  content:counter(guide,decimal-leading-zero);
+  color:var(--red);
+  font-size:12px;
+}
+main nav a[aria-current],main nav a[aria-current]::before {background:var(--red);color:var(--ink)}
+main nav a[aria-current]::after {content:"";margin-left:auto;width:8px;height:8px;background:currentColor}
+article {max-width:76ch;overflow-wrap:anywhere;color:#d7d3cb}
+.label,footer {font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.label {color:var(--red);margin:0 0 22px;display:flex;align-items:center;gap:12px}
+article .label::before {
+  content:"";
+  width:45px;
+  height:12px;
+  background:repeating-linear-gradient(-62deg,currentColor 0 4px,transparent 4px 7px);
+}
+h1,h2 {font:400 clamp(52px,6.4vw,92px)/1.09 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--paper);margin:0;text-wrap:balance}
+h1 {mask:url(/wear.png) repeat;mask-mode:luminance;mask-size:500px}
+h1+p {font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--paper);margin:1.35em 0 2em}
+h2 {font-size:clamp(26px,2.7vw,36px);margin:1.55em 0 .55em;padding-top:.85em;border-top:1px solid var(--line);line-height:1.2}
+h3 {font:inherit;color:var(--red);margin-top:1.75em}
+p {margin:.9em 0}
+strong {color:var(--paper);font-weight:500;background:#45201e;padding:0 .15em}
+code {font:inherit;color:var(--paper);background:#262322;padding:0 .18em}
+pre {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:500 14px/1.65 Plex,monospace;
+  padding:18px;
+  background:#191716;
+  border-left:3px solid var(--red);
+}
+pre code {background:none;padding:0}
+article ul,article ol {padding-left:1.55em}
+article li {margin:.75em 0;padding-left:.3em}
+article li::marker {color:var(--red)}
+article .next {display:inline-block;margin-top:1.8em;font-size:15px}
+.next::after {content:" \2192";color:var(--red)}
+footer {border-top:1px solid var(--line);border-bottom:none;gap:18px;flex-wrap:wrap;color:var(--muted)}
+footer a {color:inherit}
+@media (max-width:760px) {
+  :root {font-size:15px}
+  header {padding:18px 0}
+  header a {font-size:20px;gap:8px}
+  header ol {gap:10px;font-size:12px}
+  header li+li::before {margin-right:10px}
+  header::after {display:none}
+  header img {width:32px;height:32px}
+  main {display:flex;flex-direction:column;padding:32px 0}
+  main nav {order:1;width:100%;position:static}
+  article {width:100%}
+  h1 {font-size:clamp(40px,11.5vw,68px)}
+  pre {font-size:13px;padding:12px}
+  footer {font-size:11px}
+}
